@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>USDT UNION — Обмен криптовалюты</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#08070a;
+    --black-2:#121016;
+    --black-3:#1a1620;
+    --gold:#c9a227;
+    --gold-light:#f0d78c;
+    --gold-deep:#7a5d13;
+    --cream:#f2ece0;
+    --muted:#9a8f78;
+    --hair: rgba(201,162,39,0.28);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--black);
+    color:var(--cream);
+    font-family:'Manrope',sans-serif;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+
+  /* subtle vault texture */
+  body::before{
+    content:"";
+    position:fixed;inset:0;
+    background-image:
+      radial-gradient(circle at 20% 15%, rgba(201,162,39,0.07), transparent 45%),
+      radial-gradient(circle at 85% 75%, rgba(201,162,39,0.06), transparent 50%);
+    pointer-events:none;
+    z-index:0;
+  }
+
+  ::selection{background:var(--gold);color:var(--black);}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(8,7,10,0.82);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--hair);
+  }
+  nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:20px 32px;max-width:1180px;margin:0 auto;
+  }
+  .logo{
+    font-family:'Cormorant Garamond',serif;
+    font-size:24px;font-weight:600;letter-spacing:0.5px;
+    display:flex;align-items:center;gap:10px;
+  }
+  .logo .mark{
+    width:28px;height:28px;border-radius:50%;
+    background:conic-gradient(from 210deg,var(--gold-light),var(--gold),var(--gold-deep),var(--gold));
+    box-shadow:0 0 14px rgba(201,162,39,0.5);
+  }
+  .navlinks{display:flex;gap:36px;font-size:14px;letter-spacing:0.3px;color:var(--muted);}
+  .navlinks a:hover{color:var(--gold-light);}
+  .nav-cta{
+    font-size:13px;font-weight:600;letter-spacing:0.4px;
+    padding:10px 22px;border-radius:2px;
+    background:linear-gradient(135deg,var(--gold-light),var(--gold) 55%,var(--gold-deep));
+    color:#141017;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;z-index:1;
+    padding:120px 32px 90px;
+    max-width:1180px;margin:0 auto;
+    display:grid;grid-template-columns:1.15fr 0.85fr;gap:60px;align-items:center;
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;letter-spacing:3px;text-transform:uppercase;
+    color:var(--gold);margin-bottom:22px;
+    display:flex;align-items:center;gap:12px;
+  }
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--gold);}
+  h1{
+    font-family:'Cormorant Garamond',serif;
+    font-weight:600;
+    font-size:clamp(42px,5.4vw,72px);
+    line-height:1.04;
+    letter-spacing:0.2px;
+  }
+  h1 em{
+    font-style:italic;
+    background:linear-gradient(135deg,var(--gold-light),var(--gold) 60%,var(--gold-deep));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero p.lede{
+    margin-top:26px;max-width:460px;
+    color:var(--muted);font-size:16px;line-height:1.7;
+  }
+  .hero-actions{display:flex;gap:16px;margin-top:38px;flex-wrap:wrap;}
+  .btn-gold{
+    font-size:14px;font-weight:700;letter-spacing:0.3px;
+    padding:16px 30px;border-radius:2px;
+    background:linear-gradient(135deg,var(--gold-light),var(--gold) 55%,var(--gold-deep));
+    color:#141017;
+    box-shadow:0 8px 28px rgba(201,162,39,0.22);
+    transition:transform .25s ease, box-shadow .25s ease;
+    display:inline-block;
+  }
+  .btn-gold:hover{transform:translateY(-2px);box-shadow:0 12px 34px rgba(201,162,39,0.34);}
+  .btn-ghost{
+    font-size:14px;font-weight:600;letter-spacing:0.3px;
+    padding:16px 26px;border-radius:2px;border:1px solid var(--hair);
+    color:var(--cream);
+  }
+  .btn-ghost:hover{border-color:var(--gold);color:var(--gold-light);}
+
+  /* ledger card — signature element */
+  .ledger{
+    position:relative;
+    border:1px solid var(--hair);
+    background:linear-gradient(180deg,var(--black-2),var(--black-3));
+    padding:0;
+    box-shadow:0 30px 70px rgba(0,0,0,0.55);
+  }
+  .ledger-head{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:18px 22px;border-bottom:1px solid var(--hair);
+    font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:2px;
+    color:var(--muted);text-transform:uppercase;
+  }
+  .ledger-head .dot{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px var(--gold);animation:pulse 2s infinite;}
+  .ledger-head .live{display:flex;align-items:center;gap:8px;color:var(--gold-light);}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.35;}}
+  .rate-row{
+    display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;
+    padding:18px 22px;border-bottom:1px solid var(--hair);
+    font-family:'JetBrains Mono',monospace;
+  }
+  .rate-row:last-child{border-bottom:none;}
+  .rate-pair{font-size:14px;color:var(--cream);letter-spacing:0.5px;}
+  .rate-pair .sub{color:var(--muted);font-size:11px;display:block;margin-top:2px;font-family:'Manrope',sans-serif;}
+  .rate-bar{height:2px;background:var(--hair);position:relative;overflow:hidden;}
+  .rate-bar::after{
+    content:"";position:absolute;left:0;top:0;bottom:0;
+    background:linear-gradient(90deg,var(--gold-deep),var(--gold-light));
+    animation:fill 2.6s ease-in-out infinite alternate;
+  }
+  .rate-row:nth-child(2) .rate-bar::after{width:78%;animation-delay:0s;}
+  .rate-row:nth-child(3) .rate-bar::after{width:64%;animation-delay:.3s;}
+  .rate-row:nth-child(4) .rate-bar::after{width:88%;animation-delay:.6s;}
+  @keyframes fill{from{filter:brightness(0.85);}to{filter:brightness(1.15);}}
+  .rate-val{font-size:15px;color:var(--gold-light);text-align:right;white-space:nowrap;}
+  .rate-val .up{color:#8fbf7a;font-size:11px;margin-left:6px;}
+  .ledger-foot{
+    padding:14px 22px;font-size:11px;color:var(--muted);
+    font-family:'JetBrains Mono',monospace;letter-spacing:0.5px;
+    border-top:1px solid var(--hair);
+  }
+
+  /* ---------- MARQUEE DIVIDER ---------- */
+  .marquee{
+    border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);
+    padding:14px 0;overflow:hidden;white-space:nowrap;background:var(--black-2);
+    position:relative;z-index:1;
+  }
+  .marquee-track{display:inline-block;animation:scroll 26s linear infinite;}
+  .marquee span{
+    font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:2px;
+    color:var(--muted);margin:0 28px;text-transform:uppercase;
+  }
+  .marquee span b{color:var(--gold-light);font-weight:500;}
+  @keyframes scroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+  /* ---------- SECTIONS ---------- */
+  section{position:relative;z-index:1;padding:100px 32px;max-width:1180px;margin:0 auto;}
+  .section-tag{
+    font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:3px;
+    color:var(--gold);text-transform:uppercase;margin-bottom:14px;
+  }
+  h2{
+    font-family:'Cormorant Garamond',serif;font-weight:600;
+    font-size:clamp(30px,3.4vw,42px);max-width:640px;line-height:1.15;
+  }
+  .section-intro{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap;margin-bottom:64px;}
+  .section-intro p{color:var(--muted);max-width:340px;font-size:15px;line-height:1.7;}
+
+  /* process — genuine 3-step sequence */
+  .process{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--hair);}
+  .process-step{
+    padding:38px 30px;border-right:1px solid var(--hair);position:relative;
+  }
+  .process-step:last-child{border-right:none;}
+  .process-num{
+    font-family:'Cormorant Garamond',serif;font-style:italic;font-size:46px;
+    color:transparent;-webkit-text-stroke:1px var(--gold);margin-bottom:18px;display:block;
+  }
+  .process-step h3{font-size:19px;font-weight:600;margin-bottom:10px;letter-spacing:0.2px;}
+  .process-step p{color:var(--muted);font-size:14px;line-height:1.7;}
+
+  /* features */
+  .features{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--hair);border:1px solid var(--hair);}
+  .feature{background:var(--black-2);padding:36px 30px;}
+  .feature .ico{
+    width:38px;height:38px;border:1px solid var(--gold);border-radius:50%;
+    display:flex;align-items:center;justify-content:center;margin-bottom:20px;
+    color:var(--gold-light);font-family:'Cormorant Garamond',serif;font-style:italic;font-size:18px;
+  }
+  .feature h3{font-size:17px;font-weight:600;margin-bottom:10px;}
+  .feature p{color:var(--muted);font-size:14px;line-height:1.7;}
+
+  /* CTA */
+  .cta{
+    position:relative;z-index:1;margin:0 32px 100px;max-width:1116px;margin-left:auto;margin-right:auto;
+    padding:70px 50px;text-align:center;
+    border:1px solid var(--hair);
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(201,162,39,0.10), transparent 60%),
+      var(--black-2);
+  }
+  .cta h2{margin:0 auto 16px;}
+  .cta p{color:var(--muted);max-width:420px;margin:0 auto 34px;font-size:15px;line-height:1.7;}
+  .cta .handle{
+    display:inline-block;margin-top:22px;font-family:'JetBrains Mono',monospace;
+    font-size:13px;color:var(--gold-light);letter-spacing:0.5px;
+  }
+
+  footer{
+    border-top:1px solid var(--hair);padding:36px 32px;
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;
+    max-width:1180px;margin:0 auto;
+    font-size:12px;color:var(--muted);font-family:'JetBrains Mono',monospace;letter-spacing:0.3px;
+  }
+  footer a:hover{color:var(--gold-light);}
+
+  @media(max-width:860px){
+    .hero{grid-template-columns:1fr;padding-top:90px;}
+    .process{grid-template-columns:1fr;}
+    .process-step{border-right:none;border-bottom:1px solid var(--hair);}
+    .features{grid-template-columns:1fr;}
+    .navlinks{display:none;}
+    section{padding:70px 24px;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .marquee-track{animation:none;}
+    .rate-bar::after{animation:none;}
+    .ledger-head .dot{animation:none;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="logo"><span class="mark"></span>USDT UNION</div>
+    <div class="navlinks">
+      <a href="#process">Как это работает</a>
+      <a href="#rates">Курсы</a>
+      <a href="#trust">Гарантии</a>
+    </div>
+    <a class="nav-cta" href="https://t.me/Usdt_union" target="_blank" rel="noopener">Написать в Telegram</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div>
+    <div class="eyebrow">Частный обмен USDT</div>
+    <h1>Обмен криптовалюты<br><em>без очередей и вопросов</em></h1>
+    <p class="lede">Меняем USDT на рубли и обратно напрямую с оператором в Telegram. Без анкет, без ожидания в чате поддержки — фиксируем курс и переводим средства в течение нескольких минут.</p>
+    <div class="hero-actions">
+      <a class="btn-gold" href="https://t.me/Usdt_union" target="_blank" rel="noopener">Обменять в Telegram →</a>
+      <a class="btn-ghost" href="#process">Как проходит сделка</a>
+    </div>
+  </div>
+
+  <div class="ledger">
+    <div class="ledger-head">
+      <span>Ведомость курсов</span>
+      <span class="live"><span class="dot"></span>обновляется</span>
+    </div>
+    <div class="rate-row">
+      <div class="rate-pair">USDT → RUB<span class="sub">Tether / Рубль</span></div>
+      <div class="rate-bar"></div>
+      <div class="rate-val">по курсу дня<span class="up">▲</span></div>
+    </div>
+    <div class="rate-row">
+      <div class="rate-pair">RUB → USDT<span class="sub">Рубль / Tether</span></div>
+      <div class="rate-bar"></div>
+      <div class="rate-val">по курсу дня<span class="up">▲</span></div>
+    </div>
+    <div class="rate-row">
+      <div class="rate-pair">USDT → BTC<span class="sub">Tether / Bitcoin</span></div>
+      <div class="rate-bar"></div>
+      <div class="rate-val">по запросу</div>
+    </div>
+    <div class="ledger-foot">точный курс фиксируется оператором на момент заявки</div>
+  </div>
+</section>
+
+<div class="marquee">
+  <div class="marquee-track">
+    <span>USDT / RUB <b>обмен без комиссии банка</b></span>
+    <span>Приём и выплата <b>от 10 минут</b></span>
+    <span>Работаем <b>ежедневно</b></span>
+    <span>Крупные суммы — <b>индивидуальный курс</b></span>
+    <span>USDT / RUB <b>обмен без комиссии банка</b></span>
+    <span>Приём и выплата <b>от 10 минут</b></span>
+    <span>Работаем <b>ежедневно</b></span>
+    <span>Крупные суммы — <b>индивидуальный курс</b></span>
+  </div>
+</div>
+
+<section id="process">
+  <div class="section-intro">
+    <div>
+      <div class="section-tag">Порядок сделки</div>
+      <h2>Три шага от заявки до перевода</h2>
+    </div>
+    <p>Каждая сделка проходит через одного и того же оператора — без ботов и посредников на этапе перевода средств.</p>
+  </div>
+  <div class="process">
+    <div class="process-step">
+      <span class="process-num">01</span>
+      <h3>Заявка в Telegram</h3>
+      <p>Пишете сумму и направление обмена. Оператор фиксирует курс и присылает реквизиты для перевода.</p>
+    </div>
+    <div class="process-step">
+      <span class="process-num">02</span>
+      <h3>Перевод средств</h3>
+      <p>Отправляете USDT или рубли по присланным реквизитам и подтверждаете перевод скриншотом.</p>
+    </div>
+    <div class="process-step">
+      <span class="process-num">03</span>
+      <h3>Получение</h3>
+      <p>Встречная сумма поступает на ваш кошелёк или карту — обычно в течение 10–30 минут.</p>
+    </div>
+  </div>
+</section>
+
+<section id="trust">
+  <div class="section-intro">
+    <div>
+      <div class="section-tag">Почему обращаются к нам</div>
+      <h2>Прозрачные условия на каждом шаге</h2>
+    </div>
+  </div>
+  <div class="features">
+    <div class="feature">
+      <div class="ico">%</div>
+      <h3>Честный курс</h3>
+      <p>Курс называется до перевода и не меняется в процессе сделки — никаких скрытых наценок.</p>
+    </div>
+    <div class="feature">
+      <div class="ico">⏱</div>
+      <h3>Быстрые расчёты</h3>
+      <p>Большинство обменов закрывается за 10–30 минут в рабочее время оператора.</p>
+    </div>
+    <div class="feature">
+      <div class="ico">✓</div>
+      <h3>Личный оператор</h3>
+      <p>Вы общаетесь с живым человеком в Telegram на всех этапах — от заявки до подтверждения.</p>
+    </div>
+  </div>
+</section>
+
+<div class="cta">
+  <div class="section-tag" style="justify-content:center;display:flex;">Готовы обменять?</div>
+  <h2>Напишите оператору и получите курс прямо сейчас</h2>
+  <p>Ответ в Telegram обычно занимает несколько минут. Укажите сумму и направление обмена.</p>
+  <a class="btn-gold" href="https://t.me/Usdt_union" target="_blank" rel="noopener">Открыть Telegram →</a>
+  <div class="handle">@Usdt_union</div>
+</div>
+
+<footer>
+  <div>USDT UNION — частный обмен криптовалюты</div>
+  <a href="https://t.me/Usdt_union" target="_blank" rel="noopener">t.me/Usdt_union</a>
+</footer>
+
+</body>
+</html>
